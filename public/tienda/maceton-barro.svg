@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#f0e8d5"/>
+  <!-- fondo pared textura -->
+  <rect width="800" height="340" fill="#e8dcc8"/>
+  <!-- sombra suelo -->
+  <ellipse cx="400" cy="565" rx="140" ry="25" fill="#c8b89a" opacity=".5"/>
+  <!-- maceton barro grande -->
+  <path d="M290,560 Q270,480 280,380 Q285,340 400,330 Q515,340 520,380 Q530,480 510,560 Z" fill="#c87941"/>
+  <path d="M285,380 Q285,345 400,335 Q515,345 515,380" fill="none" stroke="#a8622f" stroke-width="6"/>
+  <!-- textura barro -->
+  <path d="M300,420 Q350,415 400,418 Q450,415 500,420" fill="none" stroke="#b06835" stroke-width="2" opacity=".6"/>
+  <path d="M295,460 Q350,455 400,458 Q450,455 505,460" fill="none" stroke="#b06835" stroke-width="2" opacity=".6"/>
+  <path d="M290,500 Q350,496 400,498 Q450,496 510,500" fill="none" stroke="#b06835" stroke-width="2" opacity=".6"/>
+  <!-- borde superior maceta -->
+  <ellipse cx="400" cy="338" rx="122" ry="20" fill="#d4895a"/>
+  <ellipse cx="400" cy="332" rx="115" ry="17" fill="#e09a68"/>
+  <!-- planta interior -->
+  <ellipse cx="400" cy="310" rx="100" ry="38" fill="#3d7a3a"/>
+  <path d="M400,330 Q355,270 320,230" stroke="#2a5c28" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <ellipse cx="312" cy="218" rx="55" ry="22" fill="#4a9a45" transform="rotate(-40,312,218)"/>
+  <path d="M400,330 Q445,265 480,225" stroke="#2a5c28" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <ellipse cx="488" cy="214" rx="55" ry="22" fill="#3d8a38" transform="rotate(35,488,214)"/>
+  <path d="M400,330 Q380,260 360,210" stroke="#2a5c28" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <ellipse cx="352" cy="198" rx="42" ry="18" fill="#56a851" transform="rotate(-20,352,198)"/>
+  <path d="M400,330 Q420,255 445,205" stroke="#2a5c28" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <ellipse cx="452" cy="194" rx="42" ry="18" fill="#47963f" transform="rotate(20,452,194)"/>
+</svg>

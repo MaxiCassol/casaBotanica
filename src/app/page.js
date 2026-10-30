@@ -4,6 +4,7 @@ import Testimonials from "./components/Testimonials/Testimonials";
 import ProjectsSection from "./components/ProjectsSection/ProjectsSection";
 import HeroSection from "./components/HeroSection/HeroSection";
 import Nosotros from "./components/Nosotros/Nosotros";
+import Tienda from './components/Tienda/Tienda';
 import Contacto from "./components/Contacto/Contacto";
 import Servicios from "./components/Servicios/Servicios";
 
@@ -31,6 +32,8 @@ export default function Home() {
       <ProjectsSection />
 
       <Testimonials />
+
+      <Tienda />
 
       <Nosotros />
 

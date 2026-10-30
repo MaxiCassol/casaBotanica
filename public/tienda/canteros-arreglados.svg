@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8f5e9"/>
+      <stop offset="100%" stop-color="#c8e6c9"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg3)"/>
+  <!-- suelo prolijito -->
+  <rect y="420" width="800" height="180" fill="#9a8a6a"/>
+  <!-- cantero prolijamente bordeado -->
+  <rect x="60" y="300" width="680" height="145" rx="6" fill="#5a4a2e"/>
+  <rect x="65" y="305" width="670" height="135" rx="4" fill="#2e5a1a"/>
+  <!-- tierra prolija -->
+  <rect x="70" y="370" width="660" height="65" rx="3" fill="#3a2a1a"/>
+  <!-- plantas bien podadas y ordenadas -->
+  <!-- arbusto 1 - forma esférica limpia -->
+  <ellipse cx="150" cy="295" rx="65" ry="55" fill="#2e7d32"/>
+  <ellipse cx="150" cy="288" rx="58" ry="48" fill="#388e3c"/>
+  <ellipse cx="150" cy="282" rx="50" ry="40" fill="#43a047"/>
+  <!-- arbusto 2 -->
+  <ellipse cx="300" cy="290" rx="70" ry="60" fill="#1b5e20"/>
+  <ellipse cx="300" cy="283" rx="62" ry="52" fill="#2e7d32"/>
+  <ellipse cx="300" cy="276" rx="54" ry="44" fill="#388e3c"/>
+  <!-- planta alta centro (bien podada) -->
+  <rect x="393" y="180" width="14" height="130" rx="7" fill="#2e7d32"/>
+  <ellipse cx="400" cy="170" rx="45" ry="55" fill="#1b5e20"/>
+  <ellipse cx="400" cy="162" rx="38" ry="46" fill="#2e7d32"/>
+  <ellipse cx="400" cy="155" rx="30" ry="36" fill="#43a047"/>
+  <!-- arbusto 4 -->
+  <ellipse cx="530" cy="292" rx="68" ry="58" fill="#33691e"/>
+  <ellipse cx="530" cy="285" rx="60" ry="50" fill="#388e3c"/>
+  <ellipse cx="530" cy="278" rx="52" ry="42" fill="#43a047"/>
+  <!-- arbusto 5 -->
+  <ellipse cx="670" cy="296" rx="62" ry="52" fill="#1b5e20"/>
+  <ellipse cx="670" cy="289" rx="55" ry="45" fill="#2e7d32"/>
+  <ellipse cx="670" cy="283" rx="47" ry="38" fill="#388e3c"/>
+  <!-- flores detalles -->
+  <circle cx="145" cy="265" r="8" fill="#ff8f00" opacity=".9"/>
+  <circle cx="165" cy="272" r="6" fill="#ffa000" opacity=".8"/>
+  <circle cx="525" cy="268" r="8" fill="#e65100" opacity=".9"/>
+  <circle cx="548" cy="278" r="6" fill="#ff6d00" opacity=".8"/>
+  <!-- borde piedras decorativas del cantero -->
+  <ellipse cx="130" cy="418" rx="22" ry="10" fill="#b0a080" opacity=".9"/>
+  <ellipse cx="200" cy="420" rx="18" ry="9" fill="#c0b090" opacity=".9"/>
+  <ellipse cx="275" cy="417" rx="20" ry="10" fill="#a09070" opacity=".9"/>
+  <ellipse cx="350" cy="419" rx="22" ry="10" fill="#b0a080" opacity=".9"/>
+  <ellipse cx="430" cy="418" rx="19" ry="9" fill="#c0b090" opacity=".9"/>
+  <ellipse cx="510" cy="420" rx="21" ry="10" fill="#a09070" opacity=".9"/>
+  <ellipse cx="590" cy="417" rx="20" ry="10" fill="#b0a080" opacity=".9"/>
+  <ellipse cx="665" cy="419" rx="22" ry="10" fill="#c0b090" opacity=".9"/>
+  <!-- texto indicador -->
+  <rect x="50" y="520" width="280" height="50" rx="8" fill="#2e7d32" opacity=".85"/>
+  <text x="190" y="551" text-anchor="middle" fill="white" font-family="Arial" font-size="18" font-weight="bold">Después: cantero prolijo</text>
+</svg>

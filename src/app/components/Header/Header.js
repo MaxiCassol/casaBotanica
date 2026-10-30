@@ -10,6 +10,7 @@ const navLinks = [
   { href: '/#servicios', label: 'Servicios' },
   { href: '/#proyectos', label: 'Proyectos' },
   { href: '/#nosotros', label: 'Nosotros' },
+  { href: '/#tienda', label: 'Tienda' },
   { href: '/#contacto', label: 'Contacto' },
 ]
 

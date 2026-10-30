@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="luz1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff9c4" stop-opacity="1"/>
+      <stop offset="60%" stop-color="#ffeb3b" stop-opacity=".4"/>
+      <stop offset="100%" stop-color="#ff9800" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="luz2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8e1" stop-opacity=".9"/>
+      <stop offset="100%" stop-color="#ffc107" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d1b2a"/>
+      <stop offset="100%" stop-color="#1a3a5c"/>
+    </linearGradient>
+  </defs>
+  <!-- cielo nocturno -->
+  <rect width="800" height="600" fill="url(#cielo)"/>
+  <!-- suelo jardín -->
+  <rect y="480" width="800" height="120" fill="#1a2e1a"/>
+  <!-- cesped oscuro -->
+  <ellipse cx="200" cy="485" rx="120" ry="12" fill="#1e3a1e"/>
+  <ellipse cx="600" cy="488" rx="100" ry="10" fill="#1e3a1e"/>
+  <!-- árbol silueta -->
+  <rect x="370" y="200" width="20" height="280" fill="#0a1a0a"/>
+  <ellipse cx="380" cy="180" rx="80" ry="90" fill="#0d240d"/>
+  <!-- arbustos silueta -->
+  <ellipse cx="150" cy="480" rx="90" ry="45" fill="#0a1a0a"/>
+  <ellipse cx="650" cy="482" rx="80" ry="40" fill="#0a1a0a"/>
+  <!-- FOCOS LED en suelo (spots) -->
+  <!-- foco 1 -->
+  <ellipse cx="160" cy="490" rx="12" ry="5" fill="#fff9c4"/>
+  <path d="M160,490 L120,390 L200,390 Z" fill="url(#luz1)" opacity=".5"/>
+  <circle cx="160" cy="490" r="8" fill="#ffeb3b"/>
+  <!-- foco 2 -->
+  <ellipse cx="380" cy="490" rx="12" ry="5" fill="#fff9c4"/>
+  <path d="M380,490 L340,370 L420,370 Z" fill="url(#luz1)" opacity=".5"/>
+  <circle cx="380" cy="490" r="8" fill="#ffeb3b"/>
+  <!-- foco 3 -->
+  <ellipse cx="620" cy="490" rx="12" ry="5" fill="#fff9c4"/>
+  <path d="M620,490 L580,400 L660,400 Z" fill="url(#luz1)" opacity=".5"/>
+  <circle cx="620" cy="490" r="8" fill="#ffeb3b"/>
+  <!-- Halos de luz sobre árboles -->
+  <ellipse cx="160" cy="430" rx="70" ry="55" fill="#ffeb3b" opacity=".12"/>
+  <ellipse cx="380" cy="280" rx="90" ry="100" fill="#ffeb3b" opacity=".1"/>
+  <ellipse cx="620" cy="440" rx="65" ry="50" fill="#ffeb3b" opacity=".12"/>
+  <!-- faroles tipo estaca sendero -->
+  <rect x="260" y="450" width="8" height="38" rx="3" fill="#555"/>
+  <ellipse cx="264" cy="448" rx="14" ry="8" fill="#333"/>
+  <ellipse cx="264" cy="445" rx="10" ry="6" fill="#fff9c4" opacity=".9"/>
+  <ellipse cx="264" cy="444" rx="30" ry="22" fill="url(#luz2)" opacity=".6"/>
+  <rect x="520" y="452" width="8" height="36" rx="3" fill="#555"/>
+  <ellipse cx="524" cy="450" rx="14" ry="8" fill="#333"/>
+  <ellipse cx="524" cy="447" rx="10" ry="6" fill="#fff9c4" opacity=".9"/>
+  <ellipse cx="524" cy="446" rx="30" ry="22" fill="url(#luz2)" opacity=".6"/>
+  <!-- estrellas -->
+  <circle cx="100" cy="80" r="1.5" fill="white" opacity=".8"/>
+  <circle cx="250" cy="50" r="1" fill="white" opacity=".6"/>
+  <circle cx="550" cy="70" r="1.5" fill="white" opacity=".7"/>
+  <circle cx="700" cy="40" r="1" fill="white" opacity=".5"/>
+  <circle cx="450" cy="100" r="1" fill="white" opacity=".6"/>
+</svg>

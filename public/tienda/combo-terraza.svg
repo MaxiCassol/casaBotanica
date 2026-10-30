@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8f0e0"/>
+      <stop offset="100%" stop-color="#c5d9b0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg2)"/>
+  <!-- deck madera -->
+  <rect y="440" width="800" height="160" fill="#c8a96e"/>
+  <line x1="0" y1="460" x2="800" y2="460" stroke="#b8956a" stroke-width="3"/>
+  <line x1="0" y1="490" x2="800" y2="490" stroke="#b8956a" stroke-width="3"/>
+  <line x1="0" y1="520" x2="800" y2="520" stroke="#b8956a" stroke-width="3"/>
+  <!-- bambu izq -->
+  <rect x="140" y="80" width="18" height="380" rx="9" fill="#6b8e23"/>
+  <rect x="165" y="60" width="14" height="400" rx="7" fill="#7a9e2a"/>
+  <rect x="188" y="100" width="16" height="360" rx="8" fill="#5c7a1e"/>
+  <!-- nudos bambu -->
+  <rect x="138" y="160" width="22" height="5" rx="2" fill="#556b1a"/>
+  <rect x="138" y="260" width="22" height="5" rx="2" fill="#556b1a"/>
+  <rect x="138" y="360" width="22" height="5" rx="2" fill="#556b1a"/>
+  <rect x="163" y="140" width="18" height="4" rx="2" fill="#556b1a"/>
+  <rect x="163" y="240" width="18" height="4" rx="2" fill="#556b1a"/>
+  <rect x="163" y="340" width="18" height="4" rx="2" fill="#556b1a"/>
+  <!-- piedras decorativas -->
+  <ellipse cx="370" cy="470" rx="45" ry="20" fill="#aaa" opacity=".7"/>
+  <ellipse cx="420" cy="465" rx="30" ry="14" fill="#bbb" opacity=".7"/>
+  <ellipse cx="340" cy="475" rx="25" ry="12" fill="#999" opacity=".7"/>
+  <ellipse cx="460" cy="472" rx="20" ry="10" fill="#ccc" opacity=".7"/>
+  <!-- maceta minimalista blanca -->
+  <rect x="500" y="360" width="120" height="100" rx="6" fill="#f5f5f0"/>
+  <rect x="505" y="355" width="110" height="10" rx="3" fill="#e8e8e0"/>
+  <!-- planta suculenta -->
+  <ellipse cx="560" cy="345" rx="50" ry="30" fill="#4a7c3f"/>
+  <ellipse cx="540" cy="328" rx="28" ry="18" fill="#5a9a4a"/>
+  <ellipse cx="582" cy="325" rx="25" ry="17" fill="#3d6b35"/>
+  <ellipse cx="560" cy="315" rx="22" ry="15" fill="#6ab058"/>
+  <!-- fuente pequeña -->
+  <ellipse cx="280" cy="468" rx="60" ry="18" fill="#7bafd4" opacity=".8"/>
+  <ellipse cx="280" cy="460" rx="55" ry="14" fill="#a8d4f0" opacity=".7"/>
+  <rect x="255" y="430" width="50" height="38" rx="5" fill="#8a9ea8"/>
+  <ellipse cx="280" cy="430" rx="25" ry="8" fill="#7bafd4" opacity=".6"/>
+</svg>

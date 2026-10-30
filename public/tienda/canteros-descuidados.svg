@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#c8d4a0"/>
+  <!-- suelo -->
+  <rect y="420" width="800" height="180" fill="#8a7a5a"/>
+  <!-- cantero borde -->
+  <rect x="60" y="300" width="680" height="140" rx="4" fill="#6b5a3a"/>
+  <rect x="65" y="305" width="670" height="130" rx="3" fill="#5a7a2a"/>
+  <!-- plantas muy crecidas y desprolijas -->
+  <!-- malezas altas izq -->
+  <path d="M100,300 Q80,220 90,150" stroke="#4a7a1a" stroke-width="6" fill="none"/>
+  <path d="M100,300 Q130,210 140,140" stroke="#5a8a2a" stroke-width="5" fill="none"/>
+  <path d="M130,300 Q110,230 100,170" stroke="#3d6b18" stroke-width="4" fill="none"/>
+  <!-- hojas maleza -->
+  <ellipse cx="90" cy="148" rx="30" ry="12" fill="#6a9a2a" transform="rotate(-20,90,148)"/>
+  <ellipse cx="140" cy="138" rx="28" ry="11" fill="#5a8a22" transform="rotate(15,140,138)"/>
+  <ellipse cx="100" cy="168" rx="25" ry="10" fill="#4a7a1a" transform="rotate(-35,100,168)"/>
+  <!-- plantas crecidas centro -->
+  <path d="M300,300 Q270,200 280,120" stroke="#3d7a1a" stroke-width="7" fill="none"/>
+  <path d="M340,305 Q360,200 350,110" stroke="#4a8a22" stroke-width="8" fill="none"/>
+  <path d="M400,300 Q380,190 390,100" stroke="#3a6b18" stroke-width="6" fill="none"/>
+  <ellipse cx="280" cy="115" rx="45" ry="18" fill="#5a9a25" transform="rotate(-15,280,115)"/>
+  <ellipse cx="350" cy="105" rx="50" ry="20" fill="#6aaa30" transform="rotate(10,350,105)"/>
+  <ellipse cx="390" cy="98" rx="40" ry="16" fill="#4a8a20" transform="rotate(-25,390,98)"/>
+  <!-- enredadera caótica -->
+  <path d="M500,300 Q480,240 510,200 Q540,160 520,120" stroke="#5a8a10" stroke-width="5" fill="none"/>
+  <path d="M520,300 Q560,230 540,180 Q520,140 550,100" stroke="#6a9a18" stroke-width="4" fill="none"/>
+  <ellipse cx="510" cy="118" rx="35" ry="14" fill="#7aaa20" transform="rotate(-30,510,118)"/>
+  <ellipse cx="550" cy="98" rx="30" ry="12" fill="#6a9a18" transform="rotate(20,550,98)"/>
+  <!-- ramas secas -->
+  <path d="M650,300 Q640,250 660,210 Q670,180 650,150" stroke="#8a7a4a" stroke-width="4" fill="none"/>
+  <path d="M660,210 Q680,190 700,185" stroke="#8a7a4a" stroke-width="3" fill="none"/>
+  <path d="M650,150 Q630,130 620,120" stroke="#8a7a4a" stroke-width="3" fill="none"/>
+  <!-- texto indicador -->
+  <rect x="50" y="520" width="280" height="50" rx="8" fill="#c0392b" opacity=".85"/>
+  <text x="190" y="551" text-anchor="middle" fill="white" font-family="Arial" font-size="18" font-weight="bold">Antes: cantero descuidado</text>
+</svg>
