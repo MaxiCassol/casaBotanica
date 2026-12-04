@@ -1,8 +1,6 @@
 // src/app/lib/fetchProveedor.js
 // Scrapea el catálogo completo del proveedor con categorías.
-// Cada fetch se cachea 1 hora en Next.js.
-
-import * as cheerio from 'cheerio';
+// cheerio se importa dinámicamente para evitar bundling con Turbopack.
 
 const BASE = 'https://fluirbymirador.com.ar';
 
@@ -32,15 +30,15 @@ async function fetchHtml(url) {
   return res.text();
 }
 
-function extractarIds(html) {
-  const $ = cheerio.load(html);
+function extractarIds(html, load) {
+  const $ = load(html);
   return new Set(
     [...$('.js-item-product[data-product-id]')].map(el => $(el).attr('data-product-id'))
   );
 }
 
-function extractarProductos(html) {
-  const $ = cheerio.load(html);
+function extractarProductos(html, load) {
+  const $ = load(html);
   const productos = [];
 
   $('.js-item-product[data-product-id]').each((_, el) => {
@@ -75,15 +73,13 @@ function extractarProductos(html) {
     }
   });
 
-  // Páginas siguientes en este listado
   const siguientes = [];
   $('a[href*="/page/"]').each((_, a) => siguientes.push($(a).attr('href')));
 
   return { productos, siguientes: [...new Set(siguientes)] };
 }
 
-// Recorre todas las páginas de un listado (productos o categoría)
-async function scrapearListado(urlInicial) {
+async function scrapearListado(urlInicial, load) {
   const todos = [];
   const visitadas = new Set();
   const cola = [urlInicial];
@@ -94,7 +90,7 @@ async function scrapearListado(urlInicial) {
     visitadas.add(url);
 
     const html = await fetchHtml(url);
-    const { productos, siguientes } = extractarProductos(html);
+    const { productos, siguientes } = extractarProductos(html, load);
     todos.push(...productos);
     siguientes.forEach(s => { if (!visitadas.has(s)) cola.push(s); });
   }
@@ -102,8 +98,7 @@ async function scrapearListado(urlInicial) {
   return todos;
 }
 
-// Obtiene sólo los IDs de productos de una categoría (todas sus páginas)
-async function idsDeCategoria(slug) {
+async function idsDeCategoria(slug, load) {
   const ids = new Set();
   const visitadas = new Set();
   const cola = [`${BASE}/${slug}/`];
@@ -115,8 +110,8 @@ async function idsDeCategoria(slug) {
 
     try {
       const html = await fetchHtml(url);
-      extractarIds(html).forEach(id => ids.add(id));
-      const $ = cheerio.load(html);
+      extractarIds(html, load).forEach(id => ids.add(id));
+      const $ = load(html);
       $('a[href*="/page/"]').each((_, a) => {
         const href = $(a).attr('href');
         if (href && !visitadas.has(href)) cola.push(href);
@@ -129,21 +124,21 @@ async function idsDeCategoria(slug) {
 
 export async function getCatalogo() {
   try {
-    // 1. Scrapear todos los productos (con paginación)
-    const productos = await scrapearListado(`${BASE}/productos/`);
+    // Import dinámico: Turbopack no lo bundlea para el cliente
+    const { load } = await import('cheerio');
 
-    // 2. Para cada categoría, obtener qué IDs pertenecen a ella
-    const mapaCategoria = new Map(); // id → label
+    const productos = await scrapearListado(`${BASE}/productos/`, load);
+
+    const mapaCategoria = new Map();
     await Promise.all(
       CATEGORIAS.map(async ({ slug, label }) => {
-        const ids = await idsDeCategoria(slug);
+        const ids = await idsDeCategoria(slug, load);
         ids.forEach(id => {
           if (!mapaCategoria.has(id)) mapaCategoria.set(id, label);
         });
       })
     );
 
-    // 3. Asignar categoría a cada producto
     return productos.map(p => ({
       ...p,
       categoria: mapaCategoria.get(p.id) || 'Otros',
