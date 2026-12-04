@@ -1,4 +1,3 @@
-'use client'
 
 import Testimonials from "./components/Testimonials/Testimonials";
 import ProjectsSection from "./components/ProjectsSection/ProjectsSection";
