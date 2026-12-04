@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactCompiler: true,
+  // cheerio es Node-only: no bundlear, usar require() de Node
+  serverExternalPackages: ['cheerio', 'htmlparser2', 'entities'],
   images: {
     remotePatterns: [
       {
