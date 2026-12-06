@@ -1,5 +1,5 @@
 // Server Component — obtiene catálogo + categorías, pasa al cliente
-import { getCatalogo, CATEGORIAS } from '@/app/lib/fetchProveedor';
+import { getCatalogo, CATEGORIAS } from '../../lib/fetchProveedor';
 import TiendaClient from './TiendaClient';
 
 export default async function Tienda() {
