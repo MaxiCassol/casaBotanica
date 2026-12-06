@@ -1,8 +1,10 @@
 // src/app/lib/fetchProveedor.js
-// Scrapea el catálogo completo del proveedor con categorías.
+// Scrapea el catálogo del proveedor con categorías.
 // cheerio se importa dinámicamente para evitar bundling con Turbopack.
 
 const BASE = 'https://fluirbymirador.com.ar';
+const MAX_PAGINAS = 6;      // límite por seguridad
+const TIMEOUT_MS  = 8000;   // 8s por request
 
 export const CATEGORIAS = [
   { slug: 'alfombras',                  label: 'Alfombras' },
@@ -23,7 +25,12 @@ function parsePrecio(texto) {
 
 async function fetchHtml(url) {
   const res = await fetch(url, {
-    headers: { 'User-Agent': 'Mozilla/5.0 (compatible; CasaBotanica/1.0)', Accept: 'text/html' },
+    headers: {
+      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+      'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+      'Accept-Language': 'es-AR,es;q=0.9',
+    },
+    signal: AbortSignal.timeout(TIMEOUT_MS),
     next: { revalidate: 3600 },
   });
   if (!res.ok) throw new Error(`HTTP ${res.status} — ${url}`);
@@ -32,51 +39,72 @@ async function fetchHtml(url) {
 
 function extractarIds(html, load) {
   const $ = load(html);
-  return new Set(
-    [...$('.js-item-product[data-product-id]')].map(el => $(el).attr('data-product-id'))
-  );
+  const ids = new Set();
+  // Selectores estándar de Tienda Nube
+  $('[data-product-id]').each((_, el) => {
+    const id = $(el).attr('data-product-id');
+    if (id) ids.add(id);
+  });
+  return ids;
 }
 
 function extractarProductos(html, load) {
   const $ = load(html);
   const productos = [];
 
-  $('.js-item-product[data-product-id]').each((_, el) => {
+  // Tienda Nube usa .js-item-product o .item-product con data-product-id
+  const $items = $('[data-product-id]');
+  console.log(`[Tienda] Items encontrados en página: ${$items.length}`);
+
+  $items.each((_, el) => {
     const $el = $(el);
     const id = $el.attr('data-product-id');
+    if (!id) return;
 
-    const $link = $el.find('a[href*="/productos/"]').first();
+    // Nombre: buscar en title del link, o texto del link, o data-product-name
     const nombre =
-      $link.attr('title') ||
-      $el.find('.item-name').text().trim() ||
-      $link.text().trim();
+      $el.attr('data-product-name') ||
+      $el.find('a[href*="/productos/"]').first().attr('title') ||
+      $el.find('.item-name, .product-name, h3, h2').first().text().trim() ||
+      $el.find('a[href*="/productos/"]').first().text().trim();
     if (!nombre) return;
 
+    // Precio
     const precioRaw =
-      $el.find('.js-price-display').first().text().trim() ||
-      $el.find('[class*="price"]').not('[class*="old"]').not('[class*="crossed"]').first().text().trim();
+      $el.find('.js-price-display, [class*="price"]:not([class*="old"]):not([class*="crossed"]):not([class*="compare"])').first().text().trim();
     const precio = parsePrecio(precioRaw) || 'Consultar';
 
+    // Imagen: intentar data-src, src, srcset
     const $img = $el.find('img').first();
     const imagen =
-      $img.attr('data-src') || $img.attr('data-lazy-src') || $img.attr('src') || '';
-    const imagenFinal = imagen.startsWith('http') ? imagen : '';
+      $img.attr('data-src') ||
+      $img.attr('data-lazy-src') ||
+      $img.attr('src') || '';
+    const imagenFinal = imagen.startsWith('http') ? imagen : (imagen.startsWith('//') ? `https:${imagen}` : '');
 
-    const url = ($link.attr('href') || '').split('?')[0];
+    // URL del producto
+    const href = ($el.find('a[href*="/productos/"]').first().attr('href') || '').split('?')[0];
+    if (!href) return;
+    const url = href.startsWith('http') ? href : `${BASE}${href}`;
 
+    // Sin stock
     const sinStock =
       $el.find('.add-to-cart[disabled]').length > 0 ||
-      $el.find('[class*="sin-stock"], [class*="out-of-stock"]').length > 0;
+      $el.find('[class*="sin-stock"], [class*="out-of-stock"], [class*="no-stock"]').length > 0;
 
-    if (!sinStock && nombre && url) {
+    if (!sinStock) {
       productos.push({ id, nombre, precio, imagen: imagenFinal, url, categoria: null });
     }
   });
 
-  const siguientes = [];
-  $('a[href*="/page/"]').each((_, a) => siguientes.push($(a).attr('href')));
+  // Páginas siguientes
+  const siguientes = new Set();
+  $('a[href*="/page/"], a[href*="?page="]').each((_, a) => {
+    const href = $(a).attr('href');
+    if (href) siguientes.add(href.startsWith('http') ? href : `${BASE}${href}`);
+  });
 
-  return { productos, siguientes: [...new Set(siguientes)] };
+  return { productos, siguientes: [...siguientes] };
 }
 
 async function scrapearListado(urlInicial, load) {
@@ -84,11 +112,12 @@ async function scrapearListado(urlInicial, load) {
   const visitadas = new Set();
   const cola = [urlInicial];
 
-  while (cola.length > 0) {
+  while (cola.length > 0 && visitadas.size < MAX_PAGINAS) {
     const url = cola.shift();
     if (visitadas.has(url)) continue;
     visitadas.add(url);
 
+    console.log(`[Tienda] Scrapeando: ${url}`);
     const html = await fetchHtml(url);
     const { productos, siguientes } = extractarProductos(html, load);
     todos.push(...productos);
@@ -103,7 +132,7 @@ async function idsDeCategoria(slug, load) {
   const visitadas = new Set();
   const cola = [`${BASE}/${slug}/`];
 
-  while (cola.length > 0) {
+  while (cola.length > 0 && visitadas.size < 3) {
     const url = cola.shift();
     if (visitadas.has(url)) continue;
     visitadas.add(url);
@@ -112,11 +141,15 @@ async function idsDeCategoria(slug, load) {
       const html = await fetchHtml(url);
       extractarIds(html, load).forEach(id => ids.add(id));
       const $ = load(html);
-      $('a[href*="/page/"]').each((_, a) => {
+      $('a[href*="/page/"], a[href*="?page="]').each((_, a) => {
         const href = $(a).attr('href');
-        if (href && !visitadas.has(href)) cola.push(href);
+        if (href && !visitadas.has(href)) {
+          cola.push(href.startsWith('http') ? href : `${BASE}${href}`);
+        }
       });
-    } catch { /* categoría sin productos, ignorar */ }
+    } catch (e) {
+      console.warn(`[Tienda] Categoría ${slug} sin acceso: ${e.message}`);
+    }
   }
 
   return ids;
@@ -124,10 +157,16 @@ async function idsDeCategoria(slug, load) {
 
 export async function getCatalogo() {
   try {
-    // Import dinámico: Turbopack no lo bundlea para el cliente
+    console.log('[Tienda] Iniciando getCatalogo...');
     const { load } = await import('cheerio');
 
     const productos = await scrapearListado(`${BASE}/productos/`, load);
+    console.log(`[Tienda] Productos scrapeados: ${productos.length}`);
+
+    if (productos.length === 0) {
+      console.warn('[Tienda] Sin productos — verificar selectores o acceso al proveedor');
+      return [];
+    }
 
     const mapaCategoria = new Map();
     await Promise.all(
@@ -139,12 +178,15 @@ export async function getCatalogo() {
       })
     );
 
-    return productos.map(p => ({
+    const resultado = productos.map(p => ({
       ...p,
       categoria: mapaCategoria.get(p.id) || 'Otros',
     }));
+    console.log(`[Tienda] Catálogo listo: ${resultado.length} productos`);
+    return resultado;
+
   } catch (err) {
-    console.error('[Tienda] Error al obtener catálogo:', err.message);
+    console.error('[Tienda] Error en getCatalogo:', err.name, err.message);
     return [];
   }
 }
