@@ -170,7 +170,7 @@ export default function ProjectsSection() {
 
         <div className="mt-10 text-center">
           <a
-            href="https://wa.me/5491158504632?text=Hola! Me gustaría consultar sobre diseño de jardines."
+            href="https://wa.me/5491165516999?text=Hola! Me gustaría consultar sobre diseño de jardines."
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block rounded-full border border-(--cb-accent) px-6 py-3 text-sm font-medium text-slate-800 hover:bg-[var(--cb-accent)] transition-colors">
