@@ -7,6 +7,10 @@ function normalizarUrl(str) {
   return '';
 }
 
+const esLogo = url =>
+  /logo|brand|favicon|icon|empty-placeholder/i.test(url) ||
+  /\/logo[^/]*\.(png|jpg|webp|svg)/i.test(url);
+
 export async function GET(request) {
   const { searchParams } = new URL(request.url);
   const productoUrl = searchParams.get('url');
@@ -32,39 +36,69 @@ export async function GET(request) {
     const { load } = await import('cheerio');
     const $ = load(html);
 
-    // Galería de imágenes — intentar varios selectores de Tienda Nube
     const imagenes = [];
     const seen = new Set();
 
     function addUrl(raw) {
       const url = normalizarUrl(raw);
-      if (url && !seen.has(url)) {
+      if (url && !seen.has(url) && !esLogo(url)) {
         seen.add(url);
         imagenes.push(url);
       }
     }
 
-    // 1. Miniaturas del carrusel (data-zoom-image suele ser la version grande)
-    $('img[data-zoom-image]').each((_, el) => {
-      addUrl($(el).attr('data-zoom-image'));
-      addUrl($(el).attr('src'));
-    });
-
-    // 2. Galería principal Tienda Nube
-    $('.js-product-gallery img, .js-item-photo img, [data-gallery] img, .product-gallery img').each((_, el) => {
+    // 1. Tema Recife de Tienda Nube: swiper slides con data-src (las fotos reales)
+    //    Los thumbs están en .js-swiper-product-thumbs y el main en .js-swiper-product-main
+    $('.js-swiper-product-thumbs .swiper-slide img, .js-swiper-product-main .swiper-slide img').each((_, el) => {
       const $el = $(el);
-      addUrl($el.attr('data-zoom-image') || $el.attr('data-src') || $el.attr('src'));
+      addUrl($el.attr('data-src') || $el.attr('data-zoom-image') || $el.attr('src'));
     });
 
-    // 3. Cualquier img de CDN mitiendanube como fallback
+    // 2. Cualquier swiper slide de producto con data-src
     if (imagenes.length === 0) {
-      $('img').each((_, el) => {
-        const src = $(el).attr('src') || $(el).attr('data-src') || '';
-        if (src.includes('mitiendanube.com')) addUrl(src);
+      $('.swiper-slide img[data-src], .swiper-slide img[data-zoom-image]').each((_, el) => {
+        const $el = $(el);
+        addUrl($el.attr('data-src') || $el.attr('data-zoom-image'));
       });
     }
 
-    // Descripción del producto
+    // 3. data-zoom-image en cualquier elemento (tema anterior de TN)
+    if (imagenes.length === 0) {
+      $('[data-zoom-image]').each((_, el) => {
+        addUrl($(el).attr('data-zoom-image'));
+        addUrl($(el).attr('data-src') || $(el).attr('src'));
+      });
+    }
+
+    // 4. JSON-LD schema.org Product
+    if (imagenes.length === 0) {
+      $('script[type="application/ld+json"]').each((_, el) => {
+        try {
+          const data = JSON.parse($(el).html());
+          const items = Array.isArray(data) ? data : [data];
+          items.forEach(item => {
+            if (item['@type'] === 'Product') {
+              const imgs = Array.isArray(item.image) ? item.image : item.image ? [item.image] : [];
+              imgs.forEach(img => { if (typeof img === 'string') addUrl(img); });
+            }
+          });
+        } catch {}
+      });
+    }
+
+    // 5. Fallback: cualquier img de /products/ en el CDN, fuera de header/footer
+    if (imagenes.length === 0) {
+      $('img').each((_, el) => {
+        const $el = $(el);
+        const src = $el.attr('data-src') || $el.attr('data-zoom-image') || $el.attr('src') || '';
+        if (src.includes('/products/') && src.includes('mitiendanube')) {
+          const enCromatica = $el.closest('header, nav, .header, .navbar, footer, .footer, .logo').length > 0;
+          if (!enCromatica) addUrl(src);
+        }
+      });
+    }
+
+    // Descripción
     const descripcion =
       $('.product-description').text().trim() ||
       $('[itemprop="description"]').text().trim() ||
