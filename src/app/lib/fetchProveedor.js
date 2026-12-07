@@ -37,10 +37,49 @@ async function fetchHtml(url) {
   return res.text();
 }
 
+// Convierte una URL cruda a https:// — descarta data: URIs y relativas sin dominio
+function normalizarUrl(str) {
+  if (!str || str.startsWith('data:') || str.trim() === '') return '';
+  if (str.startsWith('http')) return str;
+  if (str.startsWith('//')) return `https:${str}`;
+  return '';
+}
+
+// Extrae la mejor URL de imagen disponible en un <img>
+function extractarImagen($img, $el) {
+  // Atributos en orden de preferencia
+  const attrs = ['src', 'data-src', 'data-lazy-src', 'data-original', 'data-image'];
+  for (const attr of attrs) {
+    const url = normalizarUrl($img.attr(attr));
+    if (url) return url;
+  }
+
+  // srcset / data-srcset: tomar la de mayor resolución (última en la lista)
+  const srcset = $img.attr('srcset') || $img.attr('data-srcset') || '';
+  if (srcset) {
+    const partes = srcset.trim().split(',')
+      .map(s => s.trim().split(/\s+/)[0])
+      .filter(Boolean);
+    for (const p of partes.slice().reverse()) {
+      const url = normalizarUrl(p);
+      if (url) return url;
+    }
+  }
+
+  // noscript fallback
+  const noscriptHtml = $el.find('noscript').html() || '';
+  const m = noscriptHtml.match(/src=["']([^"']+)["']/);
+  if (m) {
+    const url = normalizarUrl(m[1]);
+    if (url) return url;
+  }
+
+  return '';
+}
+
 function extractarIds(html, load) {
   const $ = load(html);
   const ids = new Set();
-  // Selectores estándar de Tienda Nube
   $('[data-product-id]').each((_, el) => {
     const id = $(el).attr('data-product-id');
     if (id) ids.add(id);
@@ -52,7 +91,6 @@ function extractarProductos(html, load) {
   const $ = load(html);
   const productos = [];
 
-  // Tienda Nube usa .js-item-product o .item-product con data-product-id
   const $items = $('[data-product-id]');
   console.log(`[Tienda] Items encontrados en página: ${$items.length}`);
 
@@ -61,7 +99,7 @@ function extractarProductos(html, load) {
     const id = $el.attr('data-product-id');
     if (!id) return;
 
-    // Nombre: buscar en title del link, o texto del link, o data-product-name
+    // Nombre
     const nombre =
       $el.attr('data-product-name') ||
       $el.find('a[href*="/productos/"]').first().attr('title') ||
@@ -74,36 +112,9 @@ function extractarProductos(html, load) {
       $el.find('.js-price-display, [class*="price"]:not([class*="old"]):not([class*="crossed"]):not([class*="compare"])').first().text().trim();
     const precio = parsePrecio(precioRaw) || 'Consultar';
 
-    // Imagen: intentar data-src, src, srcset
-    // Tienda Nube usa src con URL protocol-relative (//dcdn-us.mitiendanube.com/...)
+    // Imagen — usar extractarImagen para manejar lazy loading correctamente
     const $img = $el.find('img').first();
-
-    let imagen =
-      // 1. src directo (Tienda Nube carga la imagen en el src del server-render)
-      $img.attr('src') ||
-      // 2. lazy loading clásico
-      $img.attr('data-src') ||
-      $img.attr('data-lazy-src') ||
-      $img.attr('data-original') ||
-      // 3. srcset: tomar la URL de mayor resolución disponible
-      (() => {
-        const ss = $img.attr('srcset') || $img.attr('data-srcset') || '';
-        if (!ss) return '';
-        // "url1 50w, url2 480w" → tomar la última (mayor resolución)
-        const partes = ss.trim().split(',').map(s => s.trim().split(/\s+/)[0]).filter(Boolean);
-        return partes[partes.length - 1] || partes[0] || '';
-      })() ||
-      // 4. noscript fallback
-      (() => {
-        const m = $el.find('noscript').html()?.match(/src=["']([^"']+)["']/);
-        return m ? m[1] : '';
-      })() ||
-      '';
-
-    // Normalizar URL: protocol-relative → https
-    const imagenFinal = imagen.startsWith('http') ? imagen
-      : imagen.startsWith('//') ? `https:${imagen}`
-      : '';
+    const imagen = extractarImagen($img, $el);
 
     // URL del producto
     const href = ($el.find('a[href*="/productos/"]').first().attr('href') || '').split('?')[0];
@@ -116,7 +127,7 @@ function extractarProductos(html, load) {
       $el.find('[class*="sin-stock"], [class*="out-of-stock"], [class*="no-stock"]').length > 0;
 
     if (!sinStock) {
-      productos.push({ id, nombre, precio, imagen: imagenFinal, url, categoria: null });
+      productos.push({ id, nombre, precio, imagen, url, categoria: null });
     }
   });
 
@@ -205,7 +216,11 @@ export async function getCatalogo() {
       ...p,
       categoria: mapaCategoria.get(p.id) || 'Otros',
     }));
-    console.log(`[Tienda] Catálogo listo: ${resultado.length} productos`);
+
+    // Log de diagnóstico: cuántos tienen imagen
+    const conImagen = resultado.filter(p => p.imagen).length;
+    console.log(`[Tienda] Catálogo listo: ${resultado.length} productos, ${conImagen} con imagen`);
+
     return resultado;
 
   } catch (err) {
