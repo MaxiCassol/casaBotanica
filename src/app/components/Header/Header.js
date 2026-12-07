@@ -83,7 +83,8 @@ export default function Header() {
           onClick={() => setOpen((prev) => !prev)}
           aria-label="Abrir menú"
         >
-          <div className="space-y-1">
+          <div className="space-y-[5px]">
+            <span className="block h-[2px] w-5 bg-current" />
             <span className="block h-[2px] w-5 bg-current" />
             <span className="block h-[2px] w-5 bg-current" />
           </div>

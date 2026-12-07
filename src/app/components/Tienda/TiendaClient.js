@@ -76,7 +76,7 @@ function ProductModal({ producto, onClose, onAgregar }) {
             {/* Galería */}
             <div className="md:w-1/2 shrink-0">
               {/* Imagen principal */}
-              <div className="relative h-72 md:h-80 bg-[var(--cb-bg-soft)] rounded-2xl overflow-hidden">
+              <div className="relative h-56 md:h-80 bg-[var(--cb-bg-soft)] rounded-2xl overflow-hidden">
                 {cargando ? (
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="w-8 h-8 border-2 border-[var(--cb-accent)] border-t-transparent rounded-full animate-spin" />
@@ -374,13 +374,13 @@ export default function TiendaClient({ productos, categorias, initialCategoria =
   return (
     <div className="relative">
       {/* Filtros */}
-      <div className="flex flex-wrap gap-2 mb-8">
+      <div className="flex gap-2 mb-8 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-x-visible sm:pb-0 scrollbar-none">
         {["Todos", ...categorias].map(cat => {
           const count = cat === "Todos" ? productos.length : productos.filter(p => p.categoria === cat).length;
           if (cat !== "Todos" && count === 0) return null;
           return (
             <button key={cat} onClick={() => cambiarCategoria(cat)}
-              className={`px-4 py-2 rounded-full text-sm font-medium border transition ${
+              className={`shrink-0 px-4 py-2 rounded-full text-sm font-medium border transition ${
                 catActiva === cat
                   ? "bg-[var(--cb-accent)] text-white border-[var(--cb-accent)]"
                   : "border-[#e5decf] text-slate-600 hover:border-[var(--cb-accent)] hover:text-[var(--cb-accent)]"

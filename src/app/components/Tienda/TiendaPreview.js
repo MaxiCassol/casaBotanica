@@ -71,7 +71,7 @@ export default function TiendaPreview({ productos, categorias }) {
   return (
     <>
       {/* Filtros */}
-      <div className="flex flex-wrap gap-2 mb-8">
+      <div className="flex gap-2 mb-8 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-x-visible sm:pb-0 scrollbar-none">
         {["Todos", ...categorias].map(cat => {
           const count = cat === "Todos"
             ? productos.length
@@ -81,7 +81,7 @@ export default function TiendaPreview({ productos, categorias }) {
             <button
               key={cat}
               onClick={() => setCatActiva(cat)}
-              className={`px-4 py-2 rounded-full text-sm font-medium border transition ${
+              className={`shrink-0 px-4 py-2 rounded-full text-sm font-medium border transition ${
                 catActiva === cat
                   ? "bg-[var(--cb-accent)] text-white border-[var(--cb-accent)]"
                   : "border-[#e5decf] text-slate-600 hover:border-[var(--cb-accent)] hover:text-[var(--cb-accent)]"

@@ -83,3 +83,12 @@ body {
   letter-spacing: 0.25em;
   color: var(--cb-accent-soft);
 }
+
+/* Hide scrollbar but keep functionality */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
