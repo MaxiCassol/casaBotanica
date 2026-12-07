@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+
 import { useState } from "react";
 
 const WHATSAPP = "541165516999";
@@ -14,12 +14,12 @@ function ProductCard({ producto }) {
     <div className="flex flex-col bg-white rounded-2xl border border-[#e5decf] shadow-sm hover:shadow-md transition overflow-hidden group">
       <div className="relative h-52 bg-[var(--cb-bg-soft)] overflow-hidden">
         {producto.imagen ? (
-          <Image
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
             src={producto.imagen}
             alt={producto.nombre}
-            fill
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            onError={e => { e.currentTarget.style.display='none'; }}
           />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center text-slate-200">
