@@ -2,6 +2,7 @@ import './globals.css'
 import { Inter, Playfair_Display } from 'next/font/google'
 import Header from '../app/components/Header/Header'
 import Footer from '../app/components/Footer/Footer'
+import WhatsAppFloat from '../app/components/WhatsAppFloat'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -29,6 +30,7 @@ export default function RootLayout({ children }) {
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
+          <WhatsAppFloat />
         </div>
       </body>
     </html>

@@ -1,6 +1,5 @@
-// Server Component — obtiene catálogo + categorías, pasa al cliente
 import { getCatalogo, CATEGORIAS } from '../../lib/fetchProveedor';
-import TiendaClient from './TiendaClient';
+import TiendaPreview from './TiendaPreview';
 
 export default async function Tienda() {
   const productos = await getCatalogo();
@@ -21,11 +20,9 @@ export default async function Tienda() {
         </div>
 
         {productos.length === 0 ? (
-          <p className="text-slate-500">
-            Catálogo no disponible en este momento. Volvé pronto.
-          </p>
+          <p className="text-slate-500">Catálogo no disponible en este momento. Volvé pronto.</p>
         ) : (
-          <TiendaClient productos={productos} categorias={categorias} />
+          <TiendaPreview productos={productos} categorias={categorias} />
         )}
       </div>
     </section>
