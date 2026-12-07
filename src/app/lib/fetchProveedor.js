@@ -75,11 +75,42 @@ function extractarProductos(html, load) {
     const precio = parsePrecio(precioRaw) || 'Consultar';
 
     // Imagen: intentar data-src, src, srcset
+    // Buscar imagen en múltiples lugares: data-src, srcset, noscript, data-image, src
     const $img = $el.find('img').first();
-    const imagen =
+    
+    // 1. Atributos directos del img
+    let imagen =
       $img.attr('data-src') ||
       $img.attr('data-lazy-src') ||
-      $img.attr('src') || '';
+      $img.attr('data-original') ||
+      $img.attr('data-image') || '';
+
+    // 2. srcset: tomar la primera URL
+    if (!imagen) {
+      const srcset = $img.attr('srcset') || $img.attr('data-srcset') || '';
+      if (srcset) imagen = srcset.trim().split(/[,\s]+/)[0] || '';
+    }
+
+    // 3. noscript: imagen sin lazy loading
+    if (!imagen) {
+      const $noscript = $el.find('noscript');
+      if ($noscript.length) {
+        const m = $noscript.html()?.match(/src=["']([^"']+mitiendanube[^"']+)["']/);
+        if (m) imagen = m[1];
+      }
+    }
+
+    // 4. data-image en el link padre
+    if (!imagen) {
+      imagen = $el.find('a[data-image]').first().attr('data-image') || '';
+    }
+
+    // 5. Fallback: src del img (a veces ya cargado)
+    if (!imagen) {
+      const src = $img.attr('src') || '';
+      if (src.includes('mitiendanube')) imagen = src;
+    }
+
     const imagenFinal = imagen.startsWith('http') ? imagen : (imagen.startsWith('//') ? `https:${imagen}` : '');
 
     // URL del producto
